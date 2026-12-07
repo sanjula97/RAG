@@ -1,0 +1,23 @@
+from functools import lru_cache
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+
+    anthropic_api_key: str = ""
+    openai_api_key: str = ""
+    embedding_model: str = "text-embedding-3-small"
+    generation_model: str = "claude-sonnet-4-6"
+    qdrant_path: str = "./qdrant_data"
+    qdrant_collection: str = "ncd_chunks"
+    chunk_size: int = 800
+    min_chunk_size: int = 500
+    chunk_overlap: int = 100
+    top_k: int = 5
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()
