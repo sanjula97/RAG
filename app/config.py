@@ -8,7 +8,7 @@ class Settings(BaseSettings):
 
     anthropic_api_key: str = ""
     openai_api_key: str = ""
-    embedding_model: str = "text-embedding-3-small"
+    embedding_model: str = "BAAI/bge-small-en-v1.5"
     generation_model: str = "claude-sonnet-4-6"
     qdrant_path: str = "./qdrant_data"
     qdrant_collection: str = "ncd_chunks"
