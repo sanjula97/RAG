@@ -1,0 +1,18 @@
+# Secrets (API keys)
+.env
+
+# Your data and the vector store (large, and rebuilt by the scripts)
+data/
+qdrant_data/
+.cache/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Editor and macOS
+.vscode/
+.idea/
+.DS_Store

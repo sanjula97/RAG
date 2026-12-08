@@ -16,6 +16,8 @@ class Settings(BaseSettings):
     min_chunk_size: int = 500
     chunk_overlap: int = 100
     top_k: int = 5
+    groq_api_key: str = ""
+    groq_base_url: str = "https://api.groq.com/openai/v1"
 
 
 @lru_cache

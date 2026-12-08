@@ -14,6 +14,7 @@ def main() -> None:
     for name, pages in docs.items():
         chunks = chunk_pdf(name, pages)
         chunks = [c for c in chunks if c.token_count >= 100]  # drop cover/blank-page fragments
+        chunks = [c for c in chunks if c.text.count("doi.org") < 3]  # drop reference lists
         print(f"{name}: {len(pages)} pages -> {len(chunks)} chunks")
         all_chunks.extend(chunks)
 
