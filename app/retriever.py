@@ -1,9 +1,9 @@
 from app.config import get_settings
-from app.embedder import embed_query
-from app.vectorstore import search
+from app.hybrid import dense_results, hybrid_search
 
 
-def retrieve(question: str, top_k: int | None = None) -> list[dict]:
+def retrieve(question: str, top_k: int | None = None, mode: str = "hybrid") -> list[dict]:
     k = top_k or get_settings().top_k
-    hits = search(embed_query(question), k)
-    return [{"score": hit.score, **hit.payload} for hit in hits]
+    if mode == "dense":
+        return dense_results(question, k)
+    return hybrid_search(question, k)
