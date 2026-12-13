@@ -23,20 +23,26 @@ def _format_sources(chunks: list[dict]) -> str:
     return "\n\n---\n\n".join(parts)
 
 
-def generate_answer(question: str, chunks: list[dict]) -> str:
+def generate_answer(question: str, chunks: list[dict], feedback: str | None = None) -> str:
     s = get_settings()
     if not s.groq_api_key:
         raise RuntimeError("GROQ_API_KEY is missing. Add it to your .env file.")
+    
+    user_content = f"Sources:\n\n{_format_sources(chunks)}\n\nQuestion: {question}"
+    if feedback:
+        user_content += (
+            f"\n\nYour previous answer was rejected because it {feedback}. "
+            "Write it again so that every claim and every number comes from the sources "
+            "and is cited with plain brackets like [1]. If the sources don't contain "
+            "the answer, say you could not find it in the provided documents."
+        )
 
     payload = {
         "model": s.generation_model,
         "temperature": 0.2,
         "messages": [
             {"role": "system", "content": SYSTEM_PROMPT},
-            {
-                "role": "user",
-                "content": f"Sources:\n\n{_format_sources(chunks)}\n\nQuestion: {question}",
-            },
+            {"role": "user", "content": user_content},
         ],
     }
     response = httpx.post(
