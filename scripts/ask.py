@@ -3,6 +3,8 @@ import sys
 from app.answering import answer_question
 from app.retriever import retrieve
 
+from app.prompts import active_version
+
 STATUS_LABELS = {
     "verified": "passed",
     "verified_after_retry": "passed after one retry",
@@ -17,6 +19,7 @@ def main() -> None:
     report = result.report
 
     print(f"\nQUESTION: {question}\n")
+    print(f"Prompt version: {active_version()}")
     print("ANSWER")
     print("-" * 60)
     print(result.text)
