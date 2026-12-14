@@ -18,6 +18,9 @@ class Settings(BaseSettings):
     top_k: int = 5
     groq_api_key: str = ""
     groq_base_url: str = "https://api.groq.com/openai/v1"
+    rerank_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+    rerank_candidates: int = 20
+    prompt_version: str = ""  # empty means: use active_version from config/prompts.yaml
 
 
 @lru_cache
