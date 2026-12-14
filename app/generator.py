@@ -1,3 +1,5 @@
+import time
+
 import httpx
 
 from app.config import get_settings
@@ -34,12 +36,23 @@ def generate_answer(question: str, chunks: list[dict], feedback: str | None = No
             {"role": "user", "content": user_content},
         ],
     }
-    response = httpx.post(
-        f"{s.groq_base_url}/chat/completions",
-        headers={"Authorization": f"Bearer {s.groq_api_key}"},
-        json=payload,
-        timeout=120,
-    )
+
+    for attempt in range(4):
+        response = httpx.post(
+            f"{s.groq_base_url}/chat/completions",
+            headers={"Authorization": f"Bearer {s.groq_api_key}"},
+            json=payload,
+            timeout=120,
+        )
+        if response.status_code != 429:
+            break
+        try:
+            wait = min(float(response.headers.get("retry-after", "20")), 90)
+        except ValueError:
+            wait = 20
+        print(f"  Groq rate limit reached; waiting {wait:.0f}s (attempt {attempt + 1}/4)")
+        time.sleep(wait)
+
     if response.status_code == 429:
         raise RuntimeError("Groq rate limit reached. Wait a minute and try again.")
     if response.status_code >= 400:
