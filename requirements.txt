@@ -1,4 +1,13 @@
+pydantic==2.9.2
+pydantic-settings==2.5.2
 pypdf==5.0.1
+tiktoken==0.8.0
+qdrant-client==1.11.3
+sentence-transformers==3.2.1
+transformers==4.44.2
+numpy<2
+rank-bm25
+httpx
 pyyaml
 fastapi
 uvicorn

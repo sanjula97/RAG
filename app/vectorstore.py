@@ -9,9 +9,10 @@ from app.schemas import Chunk
 
 @lru_cache
 def get_client() -> QdrantClient:
-    # Local mode: data is saved in the folder given by QDRANT_PATH.
-    # Only one running process can use that folder at a time.
-    return QdrantClient(path=get_settings().qdrant_path)
+    s = get_settings()
+    if s.qdrant_url:
+        return QdrantClient(url=s.qdrant_url)  # Qdrant running as a server
+    return QdrantClient(path=s.qdrant_path)  # local mode: a folder on disk
 
 
 def reset_collection(dimension: int) -> None:

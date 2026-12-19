@@ -25,6 +25,7 @@ class Settings(BaseSettings):
     rate_limit_per_minute: int = 10  # per client; 0 turns the limit off
     log_dir: str = "logs"
     log_questions: bool = True  # set to false to log only the question's length
+    qdrant_url: str = ""  # empty means local mode (a folder); set it to use a Qdrant server
 
 
 @lru_cache
