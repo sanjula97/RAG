@@ -49,3 +49,6 @@ Retrieval results are plain `dict`s in every path: the Chunk fields plus `score`
 - Generation needs `GROQ_API_KEY`. The `generation_model` default (`claude-sonnet-4-6`) is not a Groq model, so `GENERATION_MODEL` must be set in `.env` to a model Groq serves. `ANTHROPIC_API_KEY` and `OPENAI_API_KEY` exist in settings but nothing uses them.
 - Qdrant runs in **embedded local mode** (`QdrantClient(path=...)`), which allows only one process at a time to open `qdrant_data/`. Running `ingest` while another script holds the store open will fail with a lock error.
 - `data/`, `qdrant_data/` and `.env` are gitignored. Source PDFs go in `data/pdfs/`.
+
+- Run the API: `python -m uvicorn app.api:app --port 8000` (docs at /docs)
+- Local Qdrant allows one process at a time: stop the API before running scripts, and never use --workers

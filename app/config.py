@@ -21,6 +21,10 @@ class Settings(BaseSettings):
     rerank_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
     rerank_candidates: int = 20
     prompt_version: str = ""  # empty means: use active_version from config/prompts.yaml
+    api_key: str = ""  # empty means no key is required (local development only)
+    rate_limit_per_minute: int = 10  # per client; 0 turns the limit off
+    log_dir: str = "logs"
+    log_questions: bool = True  # set to false to log only the question's length
 
 
 @lru_cache

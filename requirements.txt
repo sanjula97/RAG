@@ -1,2 +1,4 @@
 pypdf==5.0.1
 pyyaml
+fastapi
+uvicorn
