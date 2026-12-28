@@ -26,6 +26,7 @@ class Settings(BaseSettings):
     log_dir: str = "logs"
     log_questions: bool = True  # set to false to log only the question's length
     qdrant_url: str = ""  # empty means local mode (a folder); set it to use a Qdrant server
+    qdrant_api_key: str = ""  # needed for Qdrant Cloud; leave empty for your own Docker Qdrant
 
 
 @lru_cache
