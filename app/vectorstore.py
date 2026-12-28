@@ -11,8 +11,28 @@ from app.schemas import Chunk
 def get_client() -> QdrantClient:
     s = get_settings()
     if s.qdrant_url:
-        return QdrantClient(url=s.qdrant_url)  # Qdrant running as a server
-    return QdrantClient(path=s.qdrant_path)  # local mode: a folder on disk
+        return QdrantClient(url=s.qdrant_url, api_key=s.qdrant_api_key or None)
+    return QdrantClient(path=s.qdrant_path)
+
+def all_payloads() -> list[dict]:
+    """Every stored chunk (text, source, pages...), read back from the database."""
+    client = get_client()
+    name = get_settings().qdrant_collection
+    if not client.collection_exists(name):
+        return []
+    payloads, offset = [], None
+    while True:
+        points, offset = client.scroll(
+            collection_name=name,
+            limit=256,
+            offset=offset,
+            with_payload=True,
+            with_vectors=False,
+        )
+        payloads.extend(p.payload for p in points)
+        if offset is None:
+            break
+    return payloads
 
 
 def reset_collection(dimension: int) -> None:
